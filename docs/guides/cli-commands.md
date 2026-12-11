@@ -112,6 +112,42 @@ Novadesk.exe --refresh-all
 </CliCommandBox>
 
 <CliCommandBox
+  command="--clear-image-cache"
+  platform="Novadesk.exe"
+  platformType="novadesk"
+  usage="Novadesk.exe --clear-image-cache"
+  :flags="[
+    { flag: '--clear-image-cache', description: 'Delete all cached online images' }
+  ]"
+>
+
+Deletes every file in the `cache\image-cache` folder (online images downloaded by widgets). Images already displayed keep rendering; the next widget load re-downloads and re-caches them. Works against the running instance and on a fresh launch.
+
+```bash
+Novadesk.exe --clear-image-cache
+```
+
+</CliCommandBox>
+
+<CliCommandBox
+  command="--clear-font-cache"
+  platform="Novadesk.exe"
+  platformType="novadesk"
+  usage="Novadesk.exe --clear-font-cache"
+  :flags="[
+    { flag: '--clear-font-cache', description: 'Delete all cached online fonts' }
+  ]"
+>
+
+Deletes every file in the `cache\font-cache` folder (online fonts downloaded by widgets). Fonts already displayed keep rendering; the next widget load re-downloads and re-caches them. Works against the running instance and on a fresh launch.
+
+```bash
+Novadesk.exe --clear-font-cache
+```
+
+</CliCommandBox>
+
+<CliCommandBox
   command="--unload"
   platform="Novadesk.exe"
   platformType="novadesk"
@@ -233,6 +269,26 @@ Enables or disables saving log output to a file. Takes effect immediately on the
 ```bash
 Novadesk.exe --enable-save-log-to-file
 Novadesk.exe --disable-save-log-to-file
+```
+
+</CliCommandBox>
+
+<CliCommandBox
+  command="--disable-widget-dragging"
+  platform="Novadesk.exe"
+  platformType="novadesk"
+  usage="Novadesk.exe --disable-widget-dragging"
+  :flags="[
+    { flag: '--disable-widget-dragging', description: 'Globally lock all widgets against dragging' },
+    { flag: '--enable-widget-dragging', description: 'Allow draggable widgets to be moved again' }
+  ]"
+>
+
+Turns global widget dragging on or off and saves the preference in `settings.json`. Useful when you want to lock your desktop layout so widgets are not moved by accident.
+
+```bash
+Novadesk.exe --disable-widget-dragging
+Novadesk.exe --enable-widget-dragging
 ```
 
 </CliCommandBox>

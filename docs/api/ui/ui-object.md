@@ -393,6 +393,120 @@ ui.addLayoutBox({
 </template>
 </MethodBox>
 
+<MethodBox
+  name="ui.addCheckBox(options)"
+  badge="ui"
+  badgeType="ui"
+>
+
+Adds a check box control supporting two-state or tri-state (`"indeterminate"`) selection. See [addCheckBox Options](/api/ui/ui-elements/add-checkbox).
+
+<template #example>
+
+```javascript
+ui.addCheckBox({
+  id: "agree",
+  x: 16, y: 16,
+  checked: false,
+  onChange: (state) => console.log("Checked:", state)
+});
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="ui.addToggleSwitch(options)"
+  badge="ui"
+  badgeType="ui"
+>
+
+Adds a pill-shaped on/off toggle switch. See [addToggleSwitch Options](/api/ui/ui-elements/add-toggle-switch).
+
+<template #example>
+
+```javascript
+ui.addToggleSwitch({
+  id: "dark-mode",
+  x: 16, y: 16,
+  width: 48, height: 26,
+  checked: true,
+  onChange: (checked) => console.log("Switch:", checked)
+});
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="ui.addSlider(options)"
+  badge="ui"
+  badgeType="ui"
+>
+
+Adds a horizontal or vertical slider with a draggable thumb. See [addSlider Options](/api/ui/ui-elements/add-slider).
+
+<template #example>
+
+```javascript
+ui.addSlider({
+  id: "volume",
+  x: 16, y: 16,
+  width: 180, height: 24,
+  value: 60, minValue: 0, maxValue: 100
+});
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="ui.addDropDown(options)"
+  badge="ui"
+  badgeType="ui"
+>
+
+Adds a drop-down selector whose option list opens in a floating popup window. See [addDropDown Options](/api/ui/ui-elements/add-drop-down).
+
+<template #example>
+
+```javascript
+ui.addDropDown({
+  id: "quality",
+  x: 16, y: 16,
+  width: 180, height: 30,
+  options: ["Low", "Balanced", "High"],
+  selectedIndex: 1
+});
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="ui.addComboBox(options)"
+  badge="ui"
+  badgeType="ui"
+>
+
+Adds a combo box combining a text input field with a drop-down list of choices. See [addComboBox Options](/api/ui/ui-elements/add-combo-box).
+
+<template #example>
+
+```javascript
+ui.addComboBox({
+  id: "fruit",
+  x: 16, y: 16,
+  width: 220, height: 32,
+  options: ["Apple", "Banana", "Cherry"],
+  editable: true,
+  filterOnType: true
+});
+```
+
+</template>
+</MethodBox>
+
 ## Updating Elements
 
 <MethodBox

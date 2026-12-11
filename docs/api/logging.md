@@ -270,6 +270,8 @@ If `disableLogging` is `true`, no output is produced regardless of the `saveLogT
 
 All three logging settings can also be toggled in the **Settings tab** of the Novadesk Manage window without writing any code. Changes take effect immediately.
 
+In the **Logs tab**, each entry is displayed with a level icon (`Debug`, `Info`, `Warn`, or `Error`), a right-click context menu for copying or managing log entries, and quick buttons to open or clear `logs.log` whenever the log file exists.
+
 ![Manage Window Logs Settings](https://res.cloudinary.com/i8b6ikc3/image/upload/v1786282845/manage_window_log_settings.png)
 
 ## Practical Examples

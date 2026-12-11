@@ -22,6 +22,8 @@ Visit the official website at [https://novadesk.pages.dev/](https://novadesk.pag
 ### Step 2: Run the Setup
 Locate the downloaded installer (e.g. `Novadesk_Setup_vX.X.X.X_Beta.exe`) in your Downloads folder and double-click it to start the setup wizard.
 
+The installer automatically matches your Windows display language across 40+ supported languages (including full right-to-left layout support for Arabic and Hebrew).
+
 ![Installer File](https://res.cloudinary.com/i8b6ikc3/image/upload/v1790435391/wjk0h8u7rdc2avieygqv.png)
 
 ::: info User Account Control (UAC)

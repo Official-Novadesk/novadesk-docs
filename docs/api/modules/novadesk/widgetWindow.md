@@ -62,6 +62,7 @@ If `id` is provided and a widget with the same `id` already exists, the existing
 | `backgroundImageSize` | `string \| object` | `"cover"` | How the image fits. String: `"cover"`, `"contain"`, `"stretch"`. Object: `{ width, height }` for explicit sizing. |
 | `backgroundImagePosition` | `string \| object` | `"center"` | Image position. String: `"top-left"`, `"top"`, `"top-right"`, `"left"`, `"center"`, `"right"`, `"bottom-left"`, `"bottom"`, `"bottom-right"`. Object: `{ x, y }` for pixel offset. |
 | `zPos` | `string` | `"normal"` | Z-order position. See values below. |
+| `settings` | `object[]` | — | Declares user-facing settings that appear in the built-in **Settings…** panel. See [User Settings](#user-settings). |
 
 **`zPos` values** (case-insensitive):
 
@@ -1193,6 +1194,97 @@ win.showDefaultContextMenuItems(false); // custom items only
 </template>
 </MethodBox>
 
+## User Settings
+
+Declare a settings schema and Novadesk adds a **Settings…** entry to the widget's right-click menu. Users can change values in a built-in panel; each change is applied to the bound element and saved per widget ID. See the [Widget Settings guide](/guides/widget-settings) for the full setup.
+
+<MethodBox
+  name="win.setSettings(config)"
+  badge="widgetWindow"
+  badgeType="core"
+  :parameters="[
+    { name: 'config', type: 'object[] | object', description: 'Array of setting definitions, or a panel config object with tabs, title, showWindowTab, and about info. Replaces the existing schema.' }
+  ]"
+>
+
+Declares (or replaces) the user-facing settings schema. Saved values are re-applied immediately.
+
+When you pass an **array**, all settings appear in a single **Settings** tab. When you pass a **config object**, you can organize settings into custom tabs and customize the panel header and About tab:
+
+| Config property | Type | Description |
+|---|---|---|
+| `title` | `string` | Custom header title for the panel (defaults to `Settings - <id>`). |
+| `showWindowTab` | `boolean` | Show or hide the built-in **Window** tab. Defaults to `true`. |
+| `tabs` | `object[]` | Array of `{ label, icon?, settings }` tab objects. `icon` is an optional Segoe MDL2 glyph (e.g. `"\uE790"`). |
+| `about` | `object` | Metadata shown in the built-in **About** tab: `name`, `version`, `description`, `support` (`paypal`, `patreon`), and `social` (`youtube`, `tiktok`, `instagram`, `github`, `deviantart`, `discord`). |
+
+**Setting properties:**
+
+| Property | Type | Description |
+|---|---|---|
+| `id` | `string` | **Required.** Stable key used for persistence. |
+| `type` | `string` | **Required.** `"color"`, `"number"`, `"text"`, `"toggle"` or `"select"`. |
+| `label` | `string` | Text shown next to the control. Defaults to `id`. |
+| `default` | `string \| number \| boolean` | Value used when nothing is saved. Colors as `"#RRGGBB"`. |
+| `min` | `number` | Minimum value (`number` only; values are clamped). |
+| `max` | `number` | Maximum value (`number` only; values are clamped). |
+| `options` | `string[]` | Choices for `select` settings. Required for `type: "select"`. |
+| `bind` | `object` | `{ element, property }` — the element ID to edit and the property to write. |
+
+**Bindable properties** (case-insensitive): `text`, `fontColor`, `fontSize`, `fontFace`, `image` / `path` (image elements), `x`, `y`, `width`, `height`, `color`, `cornerRadius`, `show`, `checked` (toggleSwitch/checkBox), `value` (slider), `selected` (dropDown).
+
+::: warning A widget ID is required
+Settings are stored under the widget `id` in `settings.json`. Widgets created without an `id` (or with the default `"widget"`) log a warning and share one storage bucket, so always pass a unique `id`.
+:::
+
+<template #example>
+
+```javascript
+const win = new widgetWindow({
+  id: "player-card",
+  width: 320,
+  height: 120,
+  script: "player.ui.js",
+  settings: [
+    { id: "titleColor", label: "Title color", type: "color",
+      default: "#E8E8EF", bind: { element: "title", property: "fontColor" } },
+    { id: "titleSize", label: "Title size", type: "number",
+      default: 16, min: 10, max: 48, bind: { element: "title", property: "fontSize" } },
+    { id: "compact", label: "Compact", type: "toggle", default: false,
+      bind: { element: "visualizer", property: "show" } }
+  ]
+});
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="win.getSetting(id)"
+  badge="widgetWindow"
+  badgeType="core"
+  returns="string | undefined"
+  :parameters="[
+    { name: 'id', type: 'string', description: 'Setting ID from the schema.' }
+  ]"
+>
+<template #returns>The current value as a canonical string (<code>"#RRGGBB"</code> for colors, <code>"true"</code>/<code>"false"</code> for toggles, a plain number for numbers). Returns <code>undefined</code> for unknown IDs.</template>
+
+Reads the current value of a declared setting — the saved value if one exists, otherwise the schema default.
+
+<template #example>
+
+```javascript
+win.on("settingchange", (e) => {
+  console.log(e.id, "->", e.value);
+});
+
+const color = win.getSetting("titleColor"); // "#E8E8EF"
+```
+
+</template>
+</MethodBox>
+
 ## Events
 
 <MethodBox
@@ -1236,6 +1328,7 @@ Registers an event listener on the widget window. Mouse events pass a [Mouse Eve
 | `double-click` | Left button double-clicked |
 | `scroll-up` | Mouse wheel scrolled up |
 | `scroll-down` | Mouse wheel scrolled down |
+| `settingchange` | A value was changed in the built-in [Settings](#user-settings) panel. The callback receives `{ widgetId, id, value }`. |
 
 <template #example>
 

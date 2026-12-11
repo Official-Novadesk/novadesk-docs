@@ -44,6 +44,14 @@ Global keys live at the root of the JSON object. Current built-in keys:
   Toggles Direct2D hardware acceleration. Requires restart to fully apply.
 </PropertyBox>
 
+<PropertyBox name="disableWidgetDragging" type="boolean" defaultValue="false">
+  When <code>true</code>, locks all widgets in place so they cannot be dragged with the mouse.
+</PropertyBox>
+
+::: info Shared UI Preferences (`common_settings.json`)
+Interface language (`uiLanguage`) and Windows theme mode (`windowsTheme`: `"system"`, `"dark"`, or `"light"`) are stored separately in `common_settings.json` in the same folder so Manage Novadesk, the package installer, and widget panels stay in sync.
+:::
+
 ### Example
 
 ```json

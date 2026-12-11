@@ -5,6 +5,43 @@ description: Release history and changelog for all Novadesk versions.
 
 # Changelog
 
+## [0.9.14.0-beta] - 2026-12-11
+###### 📅 11th December, 2026
+
+### Added
+
+* **New Interactive UI Elements:**
+  * `ui.addCheckBox()` — two-state and tri-state (`"indeterminate"`) check box control with `setCheckBoxChecked`, `getCheckBoxChecked`, `getCheckBoxState`, and `toggleCheckBox`.
+  * `ui.addToggleSwitch()` — pill-shaped on/off switch with `setToggleSwitchChecked`, `getToggleSwitchChecked`, and `toggleToggleSwitch`.
+  * `ui.addSlider()` — horizontal and vertical draggable slider with `setSliderValue` and `getSliderValue`.
+  * `ui.addDropDown()` — drop-down selector with a floating popup list, keyboard navigation, and helper methods (`setDropDownIndex`, `getDropDownIndex`, `setDropDownValue`, `getDropDownValue`, `getDropDownLabel`, `getDropDownOptionCount`, `openDropDown`, `closeDropDown`, `isDropDownOpen`).
+  * `ui.addComboBox()` — editable or list-only combo box with filtering, autocomplete, RTL layout support, and helper methods (`setComboBoxIndex`, `getComboBoxIndex`, `setComboBoxValue`, `getComboBoxValue`, `setComboBoxText`, `getComboBoxText`, `openComboBox`, `closeComboBox`, `isComboBoxOpen`).
+* **Built-in Widget Settings Panel:**
+  * Added `settings` option to `widgetWindow` constructor, `win.setSettings(config)`, `win.getSetting(id)`, and the `settingchange` event.
+  * Supports custom `tabs`, panel `title`, `showWindowTab`, and `about` metadata (name, version, description, support and social links).
+  * Built-in **Window** tab lets users adjust X/Y position, Draggable, Click-through, Keep on screen, Snap edges, Z-position, and Opacity directly.
+* **Unified HTTP Disk Cache:**
+  * Added `HttpDiskCache` under `cache\image-cache` and `cache\font-cache` with revalidation support.
+  * Added `app.clearImageCache()`, `app.clearFontCache()`, and CLI flags `--clear-image-cache` and `--clear-font-cache`.
+* **Windows Theme & Dark Mode:**
+  * Added `app.setWindowsTheme(theme)` (`"system"`, `"dark"`, `"light"`), `app.getWindowsTheme()`, and `app.isDarkMode()`.
+  * Added automatic dark/light theme support across Manage Novadesk, the package installer, Settings Panel, option popups, and tooltips.
+* **Multilingual Support & RTL:**
+  * Added localization across 40+ languages (including full RTL layout support) for Manage Novadesk, Widget Settings Panel, context menus, and the NSIS installer.
+* **Global Widget Dragging Lock:**
+  * Added `disableWidgetDragging` setting and CLI flags `--disable-widget-dragging` and `--enable-widget-dragging`.
+
+### Changed & Improved
+
+* **Manage Novadesk UI & Logs:**
+  * Added log level icons, a log row context menu, and log file management buttons (`logs.log` open/clear) in the Logs tab.
+  * Improved dynamic button/tab sizing and About section layout.
+* **Installer & Uninstaller:**
+  * Added "Completely Remove Novadesk" option during uninstallation and deferred self-delete cleanup after `Uninstall.exe` exits.
+* **Rendering & Input:**
+  * Added drag throttling for color picker notifications and improved child window clipping during painting.
+
+<!-- ================================================================================= -->
 ## [0.9.13.0-beta] - 2026-09-28
 ###### 📅 28th September, 2026
 

@@ -72,6 +72,48 @@ app.exit();
 </MethodBox>
 
 <MethodBox
+  name="app.clearImageCache()"
+  badge="app"
+  badgeType="core"
+  returns="boolean"
+>
+<template #returns><code>true</code> if the cache files were deleted, <code>false</code> during shutdown.</template>
+
+Deletes all cached online images from the `cache\image-cache` folder in the AppData directory. Images already displayed keep rendering; the next widget load re-downloads and re-caches them.
+
+<template #example>
+
+```javascript
+if (app.clearImageCache()) {
+  console.log("Image cache cleared");
+}
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="app.clearFontCache()"
+  badge="app"
+  badgeType="core"
+  returns="boolean"
+>
+<template #returns><code>true</code> if the cache files were deleted, <code>false</code> during shutdown.</template>
+
+Deletes all cached online fonts from the `cache\font-cache` folder in the AppData directory. Fonts already displayed keep rendering; the next widget load re-downloads and re-caches them.
+
+<template #example>
+
+```javascript
+if (app.clearFontCache()) {
+  console.log("Font cache cleared");
+}
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
   name="app.beginWindowBatch()"
   badge="app"
   badgeType="core"
@@ -534,6 +576,70 @@ Deletes a key from persistent storage.
 const removed = app.storage.remove("session.count");
 if (!removed) {
   console.log("Key did not exist");
+}
+```
+
+</template>
+</MethodBox>
+
+## Windows Theme
+
+<MethodBox
+  name="app.setWindowsTheme(theme)"
+  badge="app"
+  badgeType="core"
+  returns="boolean"
+  :parameters="[
+    { name: 'theme', type: 'string', description: 'Theme mode: system, dark, or light.' }
+  ]"
+>
+<template #returns><code>true</code> when applied. Throws <code>TypeError</code> if the value is not one of the supported strings.</template>
+
+Sets the theme mode used by Novadesk's native windows, menus, and settings panels, saves it to `common_settings.json`, and notifies active windows to refresh their appearance.
+
+<template #example>
+
+```javascript
+app.setWindowsTheme("dark");
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="app.getWindowsTheme()"
+  badge="app"
+  badgeType="core"
+  returns="string"
+>
+<template #returns>The configured theme preference: <code>"system"</code>, <code>"dark"</code>, or <code>"light"</code>.</template>
+
+Returns the saved Windows theme preference from `common_settings.json`.
+
+<template #example>
+
+```javascript
+console.log("Theme mode:", app.getWindowsTheme());
+```
+
+</template>
+</MethodBox>
+
+<MethodBox
+  name="app.isDarkMode()"
+  badge="app"
+  badgeType="core"
+  returns="boolean"
+>
+<template #returns><code>true</code> if Novadesk is currently rendering in dark mode, otherwise <code>false</code>.</template>
+
+Checks whether dark mode is currently active (taking both the saved preference and the Windows OS theme into account when set to `"system"`).
+
+<template #example>
+
+```javascript
+if (app.isDarkMode()) {
+  console.log("Dark mode is active");
 }
 ```
 
